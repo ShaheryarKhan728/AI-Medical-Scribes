@@ -36,6 +36,20 @@ For a plain-language guide to every tool choice, see [02-tech-choices-explained.
 6. **Suggestions never auto-apply**: codes and inferred values require clinician acceptance; signing is
    blocked on `block`-severity completeness rules and unaccepted `inferred` values on required fields.
 
+## Decision log (product owner)
+
+| Date | Decision | Affects | Plan impact (to apply after the review round) |
+|---|---|---|---|
+| 2026-11-25 | Physical Therapy is the first specialty | F5, roadmap | Already reflected |
+| 2026-11-26 | **Open (self-hosted) AI models instead of the Claude API** | F2, F3, F7, F9 | F3/F7 switch to a self-hosted open LLM served with structured (JSON-constrained) output; F2's Claude Haiku role labeler becomes a small open model; F9's vendor-BAA work shrinks for the LLM, but GPU hosting must meet HIPAA controls |
+| 2026-11-26 | **Local disk storage for development** (S3-compatible storage later) | F1, F2, F4, F8, F9 | All services use one storage interface so switching to S3 is a config change |
+| 2026-11-26 | **Web capture app first; mobile app later** | F1 | F1 mobile milestones move to a later phase; web limits (tab must stay open, screen must stay on) apply |
+| 2026-12-12 | **Open-source models everywhere, no Claude or OpenAI APIs** (incl. role labeling and the AI judge) | F2, F3, F7 | Whisper (open, runs locally) stays; Haiku/Opus roles move to open LLMs served locally; the judge is a different open model |
+| 2026-12-12 | **No GPU available; free tools preferred** | F2, F3, F7 | Development runs on CPU with small/quantized models and fake data only; paid cloud speech dropped; production GPU hosting is an open cost question |
+| 2026-12-12 | **Improve the AI by instructions, examples and checks before any fine-tuning** | F2, F3 | Fine-tuning stays the last step |
+
+Full discussion of each feature is in progress. Development starts after that review.
+
 ## Build order (critical path)
 
 ```

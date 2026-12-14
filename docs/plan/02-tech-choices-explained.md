@@ -6,6 +6,10 @@ picked them, what else we could have used, and what goes **in** and comes **out*
 The tool choices come from the feature plans in `features/`. Where a plan did not compare alternatives,
 the orchestrator added the comparison.
 
+> **Update 2026-11-26:** the product owner chose **open self-hosted AI models instead of Claude**, **local disk
+> storage for development**, and **web capture first (mobile later)**. Rows below that mention Claude, S3/MinIO
+> or Expo/React Native will be revised after the review round. See the decision log in [README.md](README.md).
+
 ---
 
 ## Part 1: Common questions
